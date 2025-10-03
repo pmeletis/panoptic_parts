@@ -3,9 +3,9 @@ This module contains tools for handling dataset specifications.
 """
 import copy
 from typing import Union
-import platform
-version = platform.python_version()
-if float(version[:3]) <= 3.6:
+import sys
+# Fixed version check for Python 3.10+
+if sys.version_info < (3, 7):
   raise EnvironmentError('At least Python 3.7 is needed for ordered dict functionality.')
 
 from ruamel.yaml import YAML
